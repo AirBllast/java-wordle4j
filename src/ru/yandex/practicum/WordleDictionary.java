@@ -1,16 +1,13 @@
 package ru.yandex.practicum;
 
-import java.io.PrintWriter;
 import java.util.List;
 
 public class WordleDictionary {
 
-    private List<String> words;
-    private PrintWriter logger;
+    private final List<String> words;
 
-    public WordleDictionary(List<String> words, PrintWriter logger) {
+    public WordleDictionary(List<String> words) {
         this.words = words;
-        this.logger = logger;
     }
 
     public List<String> getWords() {
@@ -22,6 +19,7 @@ public class WordleDictionary {
         for (int i = 0; i < words.size(); i++) {
             if (words.get(i).equals(answer)) {
                 found = true;
+                break;
             }
         }
         if (!found) {

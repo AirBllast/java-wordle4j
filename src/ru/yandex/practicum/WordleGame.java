@@ -1,6 +1,5 @@
 package ru.yandex.practicum;
 
-
 import java.io.PrintWriter;
 import java.util.*;
 
@@ -8,8 +7,8 @@ public class WordleGame {
 
     private String answer;
     private int steps;
-    private WordleDictionary dictionary;
-    private PrintWriter logger;
+    private final WordleDictionary dictionary;
+    private final PrintWriter logger;
     public List<String> possibleWordsDictionary = new ArrayList<>();
 
     public WordleGame(int steps, WordleDictionary dictionary, PrintWriter logger) {
@@ -19,16 +18,17 @@ public class WordleGame {
     }
 
     public void play(String selectedWord) {
-
-        if (!checkAnswer(answer)) {
-            steps++;
-        } else if (!dictionary.checkDictionaryContainsAnswer(answer)) {
-            steps++;
-        } else {
+        try {
+            checkAnswer(answer);
+            if (!dictionary.checkDictionaryContainsAnswer(answer)) {
+                return;
+            }
+            steps--;
             String clue = compareWords(selectedWord, answer);
             System.out.println(clue);
             logger.println(clue);
-            steps--;
+        } catch (InvalidInputException e) {
+            System.out.println(e.getMessage());
         }
     }
 
@@ -68,17 +68,17 @@ public class WordleGame {
     }
 
     private boolean checkAnswer(String answer) throws InvalidInputException {
-        boolean check = true;
-        for (char c : answer.toCharArray()) {
-            check = (c >= 'а' && c <= 'я');
-        }
-        if (!check) {
-            throw new InvalidInputException("Ответ должен быть на русском языке");
-        }
+
         if (answer.length() != 5) {
             throw new InvalidInputException("Ответ должен быть из 5 букв");
         }
-        return check;
+
+        for (char c : answer.toCharArray()) {
+            if (!(c >= 'а' && c <= 'я')) {
+                throw new InvalidInputException("Ответ должен быть на русском языке");
+            }
+        }
+        return true;
     }
 
     public List<String> possibleWordsDictionaryBaseOnSelectedWord(String selectedWord) {

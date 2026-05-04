@@ -23,18 +23,6 @@ public class WordleDictionaryLoader {
             throw new DictionaryEmptyException(fileName + " - пуст");
         }
 
-        return new WordleDictionary(words,log);
-    }
-
-    public static void writeListToFile(List<String> list, String filename) {
-
-        try (FileWriter writer = new FileWriter(filename, StandardCharsets.UTF_8)) {
-            for (String word : list) {
-                writer.write(word + System.lineSeparator());
-            }
-
-        } catch (IOException e) {
-            System.out.println("Произошла ошибка во время записи файла.");
-        }
+        return new WordleDictionary(words);
     }
 }

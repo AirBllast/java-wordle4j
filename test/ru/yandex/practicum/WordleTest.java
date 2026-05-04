@@ -84,30 +84,21 @@ class WordleTest {
 
         assertEquals(4, wg.getSteps());
 
-        try {
-            wg.setAnswer("гром");
-            wg.play("герой");
-        } catch (InvalidInputException e) {
+        wg.setAnswer("гром");
+        wg.play("герой");
 
-        }
         assertEquals(4, wg.getSteps());
 
-        try {
-            wg.setAnswer("drama");
-            wg.play("герой");
-        } catch (InvalidInputException e) {
-
-        }
+        wg.setAnswer("drama");
+        wg.play("герой");
         assertEquals(4, wg.getSteps());
 
-        try {
+        assertThrows(WordNotFoundException.class, () -> {
             wg.setAnswer("ыыыыы");
             wg.play("герой");
-        } catch (WordNotFoundException e) {
+        });
 
-        }
         assertEquals(4, wg.getSteps());
 
     }
-
 }
