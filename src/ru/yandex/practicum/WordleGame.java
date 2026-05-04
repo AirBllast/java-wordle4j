@@ -67,7 +67,7 @@ public class WordleGame {
         return true;
     }
 
-    private boolean checkAnswer(String answer) throws InvalidInputException{
+    private boolean checkAnswer(String answer) throws InvalidInputException {
         boolean check = true;
         for (char c : answer.toCharArray()) {
             check = (c >= 'а' && c <= 'я');
